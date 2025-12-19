@@ -37,13 +37,18 @@ const Home = () => {
     <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-50 via-white to-primary-50 dark:from-zinc-900 dark:via-zinc-900 dark:to-zinc-800"></div>
+        {/* Background Image */}
         <div 
-          className="absolute inset-0 opacity-20"
+          className="absolute inset-0 z-0"
           style={{
-            backgroundImage: `url("https://chatgpt.com/backend-api/estuary/content?id=file_00000000cfa471fa8fd818b5bb2f1ea5&ts=490590&p=fs&cid=1&sig=76b83605a09171cb0329b3b8c7dcbe5aba43bee4b4cc38d44e185c4502de6191&v=0")`
+            backgroundImage: `url("https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat'
           }}
         ></div>
+        {/* Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary-50/80 via-white/80 to-primary-50/80 dark:from-zinc-900/90 dark:via-zinc-900/90 dark:to-zinc-800/90 z-[1]"></div>
         
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-4xl mx-auto">

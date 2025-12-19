@@ -93,7 +93,13 @@ const About = () => {
               transition={{ duration: 0.6 }}
               className="relative"
             >
-              <div className="aspect-video bg-gradient-to-br from-primary-400 to-primary-600 rounded-2xl shadow-2xl"></div>
+              <div className="aspect-video rounded-2xl shadow-2xl overflow-hidden relative bg-gradient-to-br from-primary-400 to-primary-600">
+                <img
+                  src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                  alt="MartSmarts team at work"
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -175,7 +181,22 @@ const About = () => {
                 whileHover={{ y: -5 }}
                 className="p-6 bg-gray-50 dark:bg-zinc-900 rounded-xl shadow-lg hover:shadow-xl transition-shadow text-center"
               >
-                <div className="w-24 h-24 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full mx-auto mb-4"></div>
+                <div className="w-24 h-24 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full mx-auto mb-4 overflow-hidden flex items-center justify-center">
+                  {member.image ? (
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="w-24 h-24 object-cover rounded-full"
+                    />
+                  ) : (
+                    // Default avatar image if member.image does not exist
+                    <img
+                      src="https://ui-avatars.com/api/?name=MartSmarts&background=random&color=fff&size=128"
+                      alt={member.name}
+                      className="w-24 h-24 object-cover rounded-full"
+                    />
+                  )}
+                </div>
                 <h3 className="text-xl font-semibold mb-2">{member.name}</h3>
                 <p className="text-primary-600 dark:text-primary-400 mb-3">{member.role}</p>
                 <p className="text-gray-600 dark:text-gray-400">{member.description}</p>
